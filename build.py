@@ -799,7 +799,7 @@ def main():
     for a in D.news:
         write(f'/news/{a["slug"]}/', article_page(D, a)); urls.append(f'/news/{a["slug"]}/')
     # static files
-    for item in ('assets', '_headers', '_redirects', 'site.webmanifest'):
+    for item in ('assets', 'email-signature', '_headers', '_redirects', 'site.webmanifest'):
         if os.path.isdir(item):
             shutil.copytree(item, os.path.join(OUT, item))
         elif os.path.isfile(item):
