@@ -1,11 +1,11 @@
 path: /get-involved/
 title: Play, coach or volunteer
-description: Play, coach, officiate or volunteer with Rugby League BC. Registration links, coaching requirements, volunteer committees and the supporters club.
+description: Play, coach, officiate or volunteer with Rugby League BC. Registration links, coaching requirements, volunteer committees and official RLBC merchandise.
 h1: Get involved
 lede: The mandate of Rugby League British Columbia is to grow and develop the sport across the province. We are always looking for new players, volunteers, officials, coaches and supporters.
 ---
 <nav class="jump" aria-label="On this page"><div class="wrap"><ul>
-  <li><a href="#play">Play</a></li><li><a href="#coach">Coach</a></li><li><a href="#officiate">Officiate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#start-a-club">Start a club</a></li><li><a href="#supporters">Supporters club</a></li><li><a href="/partners/#sponsor">Sponsor</a></li>
+  <li><a href="#play">Play</a></li><li><a href="#coach">Coach</a></li><li><a href="#officiate">Officiate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#start-a-club">Start a club</a></li><li><a href="#merchandise">Merchandise</a></li><li><a href="/partners/#sponsor">Sponsor</a></li>
 </ul></div></nav>
 
 <section class="band" id="play">
@@ -17,6 +17,7 @@ lede: The mandate of Rugby League British Columbia is to grow and develop the sp
       <p>Clubs are based in the Lower Mainland and the Sea-to-Sky corridor. If you want to know more about a specific club, we recommend contacting the club directly. <a href="/clubs/">Find a club near you.</a></p>
       <p>If you are located outside the Lower Mainland, we are keen to connect and explore ways to support your involvement, whether through our annual Rugby League 9s Tournament or by assisting with the development of new clubs in other regions of the province.</p>
       <p>For more information, contact Director of Rugby Stephen Lenahan at <a href="mailto:Stephen.Lenahan@rugbyleaguebc.ca">Stephen.Lenahan@rugbyleaguebc.ca</a>.</p>
+      {{bulldogs_play}}
       {{registration}}
     </div>
     <figure class="split-img rv"><picture><source media="(max-width:700px)" srcset="/assets/img/photo-vipers-pass-sm.webp">{{img:/assets/img/photo-vipers-pass.webp|A Vancouver Valley Vipers player passes the ball in front of a Point Grey Thunder defender}}</picture></figure>
@@ -110,27 +111,34 @@ lede: The mandate of Rugby League British Columbia is to grow and develop the sp
   </div>
 </section>
 
-<section class="band band-chalk" id="supporters">
-  <div class="wrap cols cols-2">
+<section class="band band-chalk" id="merchandise">
+  <div class="wrap cols cols-2" id="supporters">
     <div class="stack rv">
-      <h2>Supporters club</h2>
-      <p class="notice" style="margin-bottom:0">We are currently reworking our supporters club options. Check back soon.</p>
-      <h3>RLBC Supporter: $25 domestic, $30 CAD international</h3>
-      <ul class="ticks">
-        <li>An RLBC car magnet</li>
-        <li>$10 gift certificate for RLBC swag at the <a href="{{store_url}}" target="_blank" rel="noopener">RLBC store on urstore.ca</a></li>
-        <li>Exclusive discounts and promotions for RLBC events such as the end-of-season bash</li>
-        <li>Participation in RLBC sanctioned programming, subject to terms and conditions</li>
-        <li>Information on RLBC courses</li>
-        <li>e-Newsletter access</li>
-      </ul>
-      <h3>Club Supporter: additional $10</h3>
-      <p>Support a participating club and get a branded can cooler in your club's colours: Valley Warriors, Vancouver Dragons or Whistler Wolves.</p>
-      <p class="btns"><a class="btn btn-blue" href="{{supporters_signup_url}}" target="_blank" rel="noopener">Sign up as a supporter</a></p>
+      <h2>Official RLBC merchandise</h2>
+      <p class="lead">Rugby League British Columbia is proud to partner with Altitude Athletics as our official merchandise partner.</p>
+      <p>Show your support with our new collection of premium T-shirts and hoodies, designed for players, supporters and the wider rugby league community.</p>
+      <h3>The RLBC Collection</h3>
+      <p>Available in five designs:</p>
+      <ul class="ticks"><li>Foxes</li><li>High School 9s</li><li>Bulldogs</li><li>Team BC</li><li>Storm</li></ul>
+      <h3>Pricing</h3>
+      <div class="ladder-wrap"><table class="roll prices"><thead><tr><th scope="col">Product</th><th scope="col">Standard sizes</th><th scope="col">XXL and above</th></tr></thead><tbody><tr><th scope="row">Hoodies</th><td>$61.25</td><td>$64.74</td></tr><tr><th scope="row">T-shirts</th><td>$41.50</td><td>$44.75</td></tr></tbody></table></div>
+      <p style="font-size:.9rem;color:var(--ink-soft)">All prices are in Canadian dollars (CAD) and subject to an additional 12% tax.</p>
     </div>
     <div class="stack rv">
-      <figure class="figure">{{img:/assets/img/supporters-coolers.webp|Club can coolers for Valley Warriors, Vancouver Dragons and Whistler Wolves with RLBC stickers}}</figure>
-      <figure class="figure">{{img:/assets/img/supporters-sticker.webp|RLBC crest sticker}}</figure>
+      <figure class="figure"><a href="/assets/img/merch-altitude-rlbc-collection.webp" target="_blank" rel="noopener" aria-label="Open the RLBC Collection picture full size">{{img:/assets/img/merch-altitude-rlbc-collection.webp|The RLBC Collection by Altitude Athletics: black T-shirts and hoodies, front and back, in the Foxes, High School 9s, Bulldogs, Team BC and Storm designs}}</a><figcaption>Tap the picture to see it full size.</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:28px">
+    <div class="card cols cols-2 rv">
+      <div class="stack">
+        <h3>Orders and collection</h3>
+        <p>Orders will be available for collection on game day. Please provide the full name associated with your order when collecting your merchandise.</p>
+        <p class="btns">{{merch_order_btn}}</p>
+      </div>
+      <div class="stack">
+        <p><strong>Please provide the following details when placing your order:</strong></p>
+        <ul class="ticks"><li>Full name</li><li>Email address</li><li>Contact number</li><li>Team design</li><li>Garment type and size</li><li>Quantity</li></ul>
+      </div>
     </div>
   </div>
 </section>

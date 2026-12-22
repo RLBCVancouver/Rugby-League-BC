@@ -215,7 +215,7 @@ content:
         list: true
         fields:
           - { name: name, label: Name, type: string, required: true }
-          - { name: website, label: Website link, type: string, required: true, description: "Full address, starting with https://" }
+          - { name: website, label: Website link, type: string, required: true, description: "Full address, starting with https://. For a page on this site, start with a slash, for example /get-involved/" }
           - { name: logo, label: Logo, type: image, required: true }
           - { name: label, label: Label under the name (optional), type: string }
           - { name: dark, label: Logo has a black background, type: boolean, description: "Turn on for logos designed on black, so they sit on a black tile" }
@@ -251,9 +251,9 @@ content:
       - { name: registration_open, label: Registration is open (show the links), type: boolean, description: "Leave off until the new season's links are added. While off, each option shows 'Link coming soon'." }
       - { name: registration_closed_note, label: Message while registration is closed, type: text }
       - { name: volunteer_form_url, label: Volunteer form link, type: string }
-      - { name: supporters_signup_url, label: Supporters club sign-up link, type: string }
+      - { name: bulldogs_signup_url, label: "Player sign-up link: Bulldogs vs Wellington", type: string, description: "Shown on Get involved and Representative teams. Leave empty to hide the buttons once sign-up closes." }
       - { name: mailing_list_url, label: Mailing list sign-up link, type: string }
-      - { name: store_url, label: RLBC store link, type: string }
+      - { name: merch_order_email, label: Email address for merchandise orders, type: string }
       - { name: calendar_embed_url, label: Google Calendar embed link, type: string }
       - { name: clubs_map_embed_url, label: Clubs map embed link, type: string }
       - { name: fixtures_sheet_csv_url, label: "Advanced: live fixtures Google Sheet (CSV link)", type: string, description: "Leave empty to use the matches entered in this editor. See the README before using." }

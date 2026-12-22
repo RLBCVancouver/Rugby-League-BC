@@ -384,6 +384,7 @@ a.yt{text-decoration:none}
 .partners a{display:grid;gap:10px;text-decoration:none;color:inherit;font-weight:650;font-size:.92rem;line-height:1.25;text-align:center}
 .partners a:hover .tile{box-shadow:0 0 0 2px var(--navy)}
 .partners em{display:block;font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:4px}
+.prices td{font-family:var(--mono);white-space:nowrap}.callout{border-left:5px solid var(--gold)}
 .partners-2{grid-template-columns:repeat(auto-fill,minmax(170px,220px))}
 .band-navy .partners a{color:#fff}.band-navy .partners em{color:var(--gold)}.band-navy .tile{box-shadow:none}
 

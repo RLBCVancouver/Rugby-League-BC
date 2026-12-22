@@ -10,6 +10,7 @@ Netlify runs this on every deploy. If anything in the data is invalid the build
 fails and the previous version of the site stays live.
 """
 import json, re, html, os, shutil, struct, datetime, sys
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
@@ -402,10 +403,11 @@ def logo_list(items, cls='crests crests-s'):
 
 def r_partners(D, big=True):
     out = ''
+    ext = ' target="_blank" rel="noopener"'
     for p in D.partners['partners']:
         need(p.get('name') and p.get('website') and p.get('logo'), 'every partner needs a name, website and logo')
         lab = f'<em>{esc(p["label"])}</em>' if p.get('label') else ''
-        out += (f'<li><a href="{esc(p["website"])}" target="_blank" rel="noopener">{tile(p["logo"], p["name"] + " logo", "tile-p tile-dark" if p.get("dark") else "tile-p")}'
+        out += (f'<li><a href="{esc(p["website"])}"{"" if p["website"].startswith("/") else ext}>{tile(p["logo"], p["name"] + " logo", "tile-p tile-dark" if p.get("dark") else "tile-p")}'
                 f'<span>{esc(p["name"])}{lab}</span></a></li>')
     return f'<ul class="partners rv">{out}</ul>'
 
@@ -464,6 +466,25 @@ def r_news_cards(D, limit=None):
         out += (f'<li class="nc"><a href="/news/{esc(a["slug"])}/">{media}<div class="nc-b"><p class="nc-t">{tag}{date}</p>'
                 f'<h3>{esc(a["title"])}</h3><p>{esc(a.get("summary", ""))}</p></div></a></li>')
     return f'<ul class="ncs rv">{out}</ul>'
+
+
+def r_bulldogs(D, box=False):
+    # Player sign-up for BC Bulldogs vs Wellington Wedgetails. Clear the link in Site settings to hide it everywhere below.
+    url = D.settings.get('bulldogs_signup_url')
+    if not url:
+        return ''
+    btn = f'<p class="btns" style="margin-top:14px"><a class="btn btn-blue" href="{esc(url)}" target="_blank" rel="noopener">Register to play</a></p>'
+    if not box:
+        return btn
+    return ('<div class="card stack callout"><h3>Play for the BC Bulldogs vs Wellington</h3>'
+            '<p>Register your interest in the match against the <a href="/news/wellington-wedgetails-are-coming-to-vancouver/">Wellington Wedgetails</a> on Sunday, March 14, 2027 at Brockton Oval. '
+            f'Open to players who registered with RLBC in 2026 and will register for the full 2027 season.</p>{btn}</div>')
+
+
+def r_merch_order(D):
+    body = '\r\n'.join(['Full name:', 'Email address:', 'Contact number:', 'Team design (Foxes, High School 9s, Bulldogs, Team BC or Storm):', 'Garment type and size:', 'Quantity:'])
+    addr = D.settings.get('merch_order_email') or 'board@rugbyleaguebc.ca'
+    return f'<a class="btn btn-blue" href="mailto:{esc(addr)}?subject={quote("RLBC merchandise order")}&amp;body={quote(body)}">Email your order</a><a class="more" href="mailto:{esc(addr)}" style="align-self:center">{esc(addr)}</a>'
 
 
 def r_registration(D):
@@ -751,6 +772,11 @@ def article_page(D, a):
                "startDate": "2027-03-14T16:00:00-07:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                "location": {"@type": "Place", "name": "Brockton Oval, Stanley Park", "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}},
                "organizer": {"@type": "SportsOrganization", "name": "Rugby League British Columbia", "url": SITE + "/"}}]
+    if a['slug'] == 'leigh-leopards-linked-to-vancouver-visit':
+        ld = [{"@context": "https://schema.org", "@type": "SportsEvent", "name": "U19 BC Bulldogs vs Leigh/Wigan Development Squad", "sport": "Rugby league",
+               "startDate": "2027-02-23", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+               "location": {"@type": "Place", "name": "King George Park", "address": {"@type": "PostalAddress", "addressLocality": "Richmond", "addressRegion": "BC", "addressCountry": "CA"}},
+               "organizer": {"@type": "SportsOrganization", "name": "Rugby League British Columbia", "url": SITE + "/"}}]
     art = {"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a.get('summary') or a['title'],
            "mainEntityOfPage": f'{SITE}/news/{a["slug"]}/', "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-CA"}
     if a.get('date'):
@@ -776,7 +802,7 @@ def main():
         'partners': r_partners(D), 'employers': r_employers(D), 'board': r_board(D), 'honour_roll': r_honour_roll(D),
         'news_home': r_news_cards(D, 3), 'news_all': r_news_cards(D), 'registration': r_registration(D),
         'mailing_list_url': esc(s['mailing_list_url']), 'volunteer_form_url': esc(s['volunteer_form_url']), 'coach_btn': reg_btn(D, s.get('coach_registration_url'), 'Register as a coach'), 'admin_btn': reg_btn(D, s.get('admin_registration_url'), 'RLBC admin registration', 'btn btn-line-d'),
-        'supporters_signup_url': esc(s['supporters_signup_url']), 'store_url': esc(s['store_url']), 'calendar_embed_url': esc(s['calendar_embed_url']),
+        'bulldogs_btn': r_bulldogs(D), 'bulldogs_play': r_bulldogs(D, box=True), 'merch_order_btn': r_merch_order(D), 'calendar_embed_url': esc(s['calendar_embed_url']),
         'clubs_map_embed_url': esc(s['clubs_map_embed_url']), 'instagram_url': esc(s['social']['instagram']),
         'yt_nines': yt('ba1S5Y9M6DU', 'Vancouver Dragons defeat Valley Vipers, RLBC 9s final 2026'), 'yt_rules': yt('vFwHtFJarhE', 'The rules of rugby league explained'),
         'yt_diff': yt('sRUHxGwv_VY', 'The difference between rugby union and rugby league explained'),
@@ -813,8 +839,8 @@ def main():
         'events': comp_events,
         'provisional': [{'date': x['date'], 'label': x['label']} for x in (D.fx.get('provisional_dates') or [])] if D.fx.get('show_provisional_dates') else [],
         'registration_open': bool(s.get('registration_open')),
-        'mailing_list_url': s['mailing_list_url'], 'volunteer_form_url': s['volunteer_form_url'], 'supporters_signup_url': s['supporters_signup_url'],
-        'store_url': s['store_url'], 'instagram_url': s['social']['instagram'],
+        'mailing_list_url': s['mailing_list_url'], 'volunteer_form_url': s['volunteer_form_url'], 'bulldogs_signup_url': s.get('bulldogs_signup_url', ''),
+        'instagram_url': s['social']['instagram'],
         'premier': (f'{h0["premier"]} are the {h0["year"]} premiers. ' if h0 else ''),
     }
     cj = os.path.join(OUT, 'assets', 'chat.js')
