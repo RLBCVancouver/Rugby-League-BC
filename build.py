@@ -774,7 +774,7 @@ def article_page(D, a):
                "organizer": {"@type": "SportsOrganization", "name": "Rugby League British Columbia", "url": SITE + "/"}}]
     if a['slug'] == 'leigh-leopards-linked-to-vancouver-visit':
         ld = [{"@context": "https://schema.org", "@type": "SportsEvent", "name": "U19 BC Bulldogs vs Leigh/Wigan Development Squad", "sport": "Rugby league",
-               "startDate": "2027-02-23", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+               "startDate": "2027-02-23T17:30:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                "location": {"@type": "Place", "name": "King George Park", "address": {"@type": "PostalAddress", "addressLocality": "Richmond", "addressRegion": "BC", "addressCountry": "CA"}},
                "organizer": {"@type": "SportsOrganization", "name": "Rugby League British Columbia", "url": SITE + "/"}}]
     art = {"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a.get('summary') or a['title'],
