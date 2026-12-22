@@ -1,0 +1,22 @@
+{
+  "documents": [
+    {
+      "title": "Rules",
+      "description": "RLBC rules and regulations",
+      "file": "/assets/docs/rlbc-rules.pdf",
+      "pages": 29
+    },
+    {
+      "title": "Bylaws",
+      "description": "RLBC constitution and bylaws",
+      "file": "/assets/docs/rlbc-constitution-and-bylaws.pdf",
+      "pages": 21
+    },
+    {
+      "title": "Strategic plan",
+      "description": "RLBC goals and objectives",
+      "file": "/assets/docs/rlbc-strategic-plan.pdf",
+      "pages": 15
+    }
+  ]
+}

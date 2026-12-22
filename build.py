@@ -111,6 +111,7 @@ class Data:
         self.news = load('news.json')['articles']
         self.gallery = load('gallery.json')['photos']
         self.faq = load('faq.json')['items']
+        self.documents = load('documents.json').get('documents') or []
         self.by_id = {}
         for c in self.clubs:
             need(c.get('id') and c.get('name') and c.get('slug') and c.get('logo'), 'every club needs an id, name, slug and logo')
@@ -433,6 +434,18 @@ def r_board(D):
         out += (f'<li class="person{" vacant" if vacant else ""}">{av}<div><b>{esc(p["role"])}</b><span>{esc(p["name"])}</span>'
                 f'<a href="mailto:{esc(e)}">{esc(label)}</a></div></li>')
     return f'<ul class="people rv">{out}</ul>'
+
+
+def r_documents(D):
+    out = ''
+    for d in D.documents:
+        need(d.get('title') and d.get('file'), 'every document needs a title and a PDF file')
+        need(os.path.isfile(d['file'].lstrip('/')), f'the file for the document "{d["title"]}" is missing')
+        kind = f'PDF, {d["pages"]} pages' if d.get('pages') else 'PDF'
+        text = f'{d["description"]} ({kind})' if d.get('description') else kind
+        out += (f'<li><a href="{esc(quote(d["file"]))}" target="_blank" rel="noopener"><b>{esc(d["title"])}</b>'
+                f'<span>{esc(text)}</span></a></li>')
+    return f'<ul class="docs rv">{out}</ul>' if out else '<p class="empty">No documents listed right now.</p>'
 
 
 def r_honour_roll(D):
@@ -799,7 +812,7 @@ def main():
         'fx_lede': esc(D.fx.get('lede', '')), 'season': esc(D.fx.get('season', '')), 'season_heading': esc(D.fx.get('season_heading', '')),
         'faq': r_faq(D), 'gallery': r_gallery(D), 'gallery_home': r_gallery(D, 4, strip=True), 'club_cards': r_club_cards(D), 'club_strip': r_club_strip(D), 'coming_soon': logo_list(D.clubs_file.get('coming_soon') or []),
         'interprovincial': logo_list(D.clubs_file.get('interprovincial') or []),
-        'partners': r_partners(D), 'employers': r_employers(D), 'board': r_board(D), 'honour_roll': r_honour_roll(D),
+        'partners': r_partners(D), 'employers': r_employers(D), 'board': r_board(D), 'honour_roll': r_honour_roll(D), 'documents': r_documents(D),
         'news_home': r_news_cards(D, 3), 'news_all': r_news_cards(D), 'registration': r_registration(D),
         'mailing_list_url': esc(s['mailing_list_url']), 'volunteer_form_url': esc(s['volunteer_form_url']), 'coach_btn': reg_btn(D, s.get('coach_registration_url'), 'Register as a coach'), 'admin_btn': reg_btn(D, s.get('admin_registration_url'), 'RLBC admin registration', 'btn btn-line-d'),
         'bulldogs_btn': r_bulldogs(D), 'bulldogs_play': r_bulldogs(D, box=True), 'merch_order_btn': r_merch_order(D), 'calendar_embed_url': esc(s['calendar_embed_url']),

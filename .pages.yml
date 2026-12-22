@@ -1,9 +1,15 @@
 # Pages CMS configuration: the editing screens at https://app.pagescms.org
 media:
-  input: assets/img
-  output: /assets/img
-  path: assets/img
-  extensions: [webp, png, jpg, jpeg]
+  - name: images
+    label: Pictures
+    input: assets/img
+    output: /assets/img
+    extensions: [webp, png, jpg, jpeg]
+  - name: documents
+    label: Document files (PDF)
+    input: assets/docs
+    output: /assets/docs
+    extensions: [pdf]
 
 content:
   - name: fixtures
@@ -174,6 +180,22 @@ content:
           - { name: role, label: Role, type: string, required: true }
           - { name: email, label: Email address, type: string, description: "Leave empty to use board@rugbyleaguebc.ca" }
           - { name: photo, label: Photo (optional), type: image }
+
+  - name: documents
+    label: Documents
+    type: file
+    path: data/documents.json
+    format: json
+    fields:
+      - name: documents
+        label: Documents (shown under Documents on the About page)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Short description, type: string }
+          - { name: file, label: PDF file, type: file, required: true, options: { media: documents } }
+          - { name: pages, label: Number of pages (optional), type: number }
 
   - name: gallery
     label: Photo gallery
